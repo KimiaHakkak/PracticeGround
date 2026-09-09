@@ -1,0 +1,14 @@
+.card {
+    max-width: 90%;
+    border: 1px solid #203931;
+    border-radius: 16px;
+    margin: auto;
+    
+}
+.card article {
+    padding: 32px;
+}
+.card img {
+    margin: auto;
+    width: 60%;
+}

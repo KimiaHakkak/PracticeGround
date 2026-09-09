@@ -1,26 +1,60 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* @import "tailwindcss"; */
+* {
+  box-sizing: border-box;
 }
-
-@theme inline {
+:root {
+  --background: #fef7e6;
+  --foreground: #203931;
+  ;
+  font-family: var(--font-rubik);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+}
+/* @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
+} */
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
 }
+  
+##palatte {
+  #70A597
+  #CDFDD0
+  #203931
+  #0E1D2F
+  #DA2F5E
+  #E6CB4F
+  #5DCADB
 
+  grapefruit : srgb(255, 211, 114);
+  blackberry: srgb(148, 191, 243)
+  tropical: srgb(236, 180, 206)
+  melon: srgb(179, 207, 140)
+
+}
+
+alt font = martian mono
+
+
+d40035
+ffbb91
+*/
+a {
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow: visible;
 }
