@@ -1,30 +1,33 @@
+'use client'
 import Link from "next/link";
 import { products } from "../data/products";
 import style from "./Header.module.css";
 import Image from "next/image";
+import { useState } from "react"
 
 export default function Header(){
+    const [open, setOpen] = useState(true);
+    function toggleOpen(){
+        setOpen(open === false ? true : false);
+    }
 
     return(
         <header className={style.header}>
             <Link className={style.logo} href="/"> MANA </Link>
             <nav>
                 <div className={style.wrapper}>
-                    <button className={style.navBtn}>
-                        <Link href="/products"> Shop </Link>
-                    </button>
+                    <Link className={`${style.navBtn} ${style.hidden}`} href="/products"> Shop </Link>
                     <div className={style.panel}>
-                        <div className={style.productGrid} >
+                        <div className={style.panelGrid} style={{'--repeat':5}} >
                             {products.map((p) => {
-                                const enterDelay = p.id * 0.2;
-                                const exitDelay = (products.length - 1 -p.id) * 0.2;
+                                const enterDelay = p.id * 0.05 + 0.2;
+                                const exitDelay = (products.length - 1 -p.id) * 0.05 + 0.2;
                                 return(
-                                <figure className={style.product} key={p.id} style={{ '--enter-delay':`${enterDelay}`,
-                                                                                      '--exit-delay':`${exitDelay}`}}>
+                                <figure className={style.gridItem} key={p.id} style={{ '--enter-delay':`${enterDelay}s`,
+                                                                                      '--exit-delay':`${exitDelay}s`}}>
                                     <div className={style.image}>
-                                    <Image src={p.image} alt={p.title} style={{objectFit : "cover"}} fill sizes="20vw"/>
+                                        <Image src={p.image} alt={p.title} style={{objectFit : "cover"}} fill sizes="20vw"/>
                                     </div>
-                                    {console.log(p.title)}
                                     <a href={`/products/${p.slug}`}> {p.title} </a>
 
                                 </figure>
@@ -35,11 +38,81 @@ export default function Header(){
                         <Link href="/products" className={style.productsBtn}> All our products </Link>
                     </div>
                 </div>
-                    <Link className={style.navBtn} href="/products"> Learn </Link>
-                    <Link className={style.navBtn} href="/products"> Subscription </Link>
-                    <Link className={style.navBtn} href="/products"> Fr </Link>
-                    <Link className={style.navBtn} href="/products"> Cart </Link>
+                    <div className={style.wrapper}>
+                        <Link className={`${style.navBtn} ${style.hidden}`} href="/products"> Learn </Link>
+                        <div className={style.panel}>
+                            <div className={style.panelGrid} style={{'--repeat':4}}>
+                                <figure className={style.gridItem}>
+                                    <div className={style.image}>
+                                        <Image src="/contact.png" alt="contact" style={{objectFit : "cover"}} fill sizes="20vw"/>
+                                    </div>
+                                    <a href="/contact"> contact </a>
+                                </figure>
+                                <figure className={style.gridItem}>
+                                    <div className={style.image}>
+                                        <Image src="/location.png" alt="points of sale" style={{objectFit : "cover"}} fill sizes="20vw" />
+                                    </div>
+                                    <a href="/points-of-sale"> points of sale</a>
+                                </figure>
+                                <figure className={style.gridItem}>
+                                    <div className={style.image}>
+                                        <Image src="/yerbamate.png" alt="yerba mate" style={{objectFit : " cover"}} fill sizes="20vw" />
+                                    </div>
+                                    <a href="/yerbamate"> yerba mate</a>
+                                </figure>
+                                <figure className={style.gridItem}>
+                                    <div className={style.image}>
+                                        <Image src="/faq.png" alt="faq" style={{objectFit : "cover"}} fill sizes="20vw" />
+                                    </div>
+                                    <a href="/faq"> FAQ </a>
+                                </figure>
+
+                            </div>
+                        </div>
+                    </div>
+                    <Link className={`${style.navBtn} ${style.hidden}`} href="/products"> Subscription </Link>
+                    <Link className={`${style.navBtn} ${style.hidden}`} href="/products"> Fr </Link>
                     <Link className={style.navBtn} href="/products"> Acc </Link>
+                    <Link className={style.navBtn} href="/products"> Cart </Link>
+                    <div className={style.wrapper}>
+                        <button className={style.navBtn} id={style.menuBtn}>
+                            <svg className={style.svgBurger} width="29" height="11" viewBox="0 0 28 11" fill="none">
+                                <rect x="1" y="1" width="26" height="1" rx="0.5" fill="#0E0E0E" stroke="#0E0E0E" strokeWidth="0.55"></rect>
+                                <rect x="1" y="9" width="26" height="1" rx="0.5" fill="#0E0E0E" stroke="#0E0E0E" strokeWidth="0.55"></rect>
+                            </svg>
+                        </button>
+                        <div className={style.panel}>
+                            <a href="/products"> Shop </a>
+                            <hr /> 
+                            <div> Flavours 
+                            <div className={style.collapse}>
+                                <div className={`${style.panelGrid} ${open ? "open" : ""}`} style={{'--repeat':2}}> 
+                                    {products.map((p) => 
+                                        <figure className={style.gridItem} key={p.id}>
+                                            <Image src={p.image} alt={p.title} style={{objectFit: "cover"}} fill sizes="45vw" />
+                                            <a href={`/products/${p.slug}`}> {p.title} </a>
+                                        </figure>
+                                    )}
+                                </div>
+                            </div>
+                            </div>
+                            
+                            <a href="/subscription"> Subscribtion </a>
+                            <hr />
+                            <a href="/points-of-sale"> Points of sale </a>
+                            <hr/>
+                            <a href="/yerbamate"> Yerba Mate </a>
+                            <hr />
+                            <a href="/faq"> FAQ </a>
+                            <hr />
+                            <a href="/contact"> Contact </a>
+                            <br />
+                            <button className="change-lang"> English </button>
+                            <button className="change-lang"> Francais </button>
+                        </div>
+
+                    </div>
+
             </nav>
             <div className={style.overlay} />
         </header>
