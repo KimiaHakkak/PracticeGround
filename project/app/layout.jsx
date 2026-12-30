@@ -1,4 +1,5 @@
 import "./globals.css";
+import { CartProvider } from "@/components/Cart";
 import { Rubik } from "next/font/google"
 import Header from '@/components/Header'
 import BubbleLayer from "@/components/BubbleLayer/BubbleLayer"
@@ -11,16 +12,18 @@ export const metadata = {
   title: "MANA yerba mate",
 };
 
-export default function RootLayout({children}) {
+export default function RootLayout({ children }) {
   return (
     <html
-      className= {rubik.variable}
+      className={rubik.variable}
       lang="en"
     >
       <body>
         <BubbleLayer />
-        <Header />
-        {children}
+        <CartProvider>
+          <Header />
+          {children}
+        </CartProvider>
       </body>
     </html>
   );

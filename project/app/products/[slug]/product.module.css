@@ -1,0 +1,433 @@
+.page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 4vw;
+  padding: 0 2.5vw 3rem;
+  color: #0e0e0e;
+}
+
+.carousel {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  overflow: hidden;
+}
+
+.slides {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.photo {
+  object-fit: cover;
+  transition: opacity 400ms ease;
+}
+
+.photo[aria-hidden="true"] {
+  opacity: 0;
+}
+
+.previous,
+.next {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5vw, 64px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  transition: scale 180ms ease;
+}
+
+.previous {
+  left: 3%;
+}
+
+.next {
+  right: 3%;
+}
+
+.next img {
+  rotate: 180deg;
+}
+
+.carousel button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .carousel button:hover {
+    scale: 1.08;
+  }
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.details {
+  text-align: center;
+}
+
+.details h1 {
+  font-size: clamp(2rem, 4vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.details p {
+  max-width: 44ch;
+  margin: 1.5rem auto 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 3vw;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .carousel button {
+    transition: none;
+  }
+}
+
+.product {
+  color: #0e0e0e;
+}
+
+.product :is(button, select) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.product button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.purchase {
+  display: grid;
+  gap: .8rem;
+  max-width: 36rem;
+  margin: clamp(1.75rem, 5vw, 5rem) auto 0;
+}
+
+.controls,
+.quantity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.controls,
+.purchase > select {
+  border: 1px solid #0e0e0e85;
+  border-radius: 2rem;
+}
+
+.purchase select {
+  appearance: none;
+  background: url("/i_chevron.svg") no-repeat right 1rem center / 16px;
+  min-width: 0;
+  padding: 0 2.5rem 0 1.25rem;
+  height: 3.25rem;
+  border-radius: 2rem;
+}
+
+.controls select {
+  border: none;
+}
+
+.quantity {
+  grid-template-columns: 1fr 1fr 1fr;
+  border-left: 1px solid #0e0e0e85;
+}
+
+.quantity button {
+  background: none;
+  border: 0;
+  height: 3.25rem;
+  font-size: 1.4rem;
+}
+
+.add,
+.heading a {
+  padding: 1rem 1.5rem;
+  background: var(--accent);
+  border-radius: 3rem;
+  border: 1px solid;
+  box-shadow: 0 3px;
+}
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  margin: 2.5rem auto 0;
+  max-width: 36rem;
+  list-style: none;
+  font-size: clamp(.68rem, 1vw, .91rem);
+  text-transform: uppercase;
+}
+
+.icons svg {
+  display: block;
+  margin: 0 auto .7rem;
+}
+
+.information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 6vw;
+  padding: 5vw;
+  border-block: 1px solid;
+  background: color-mix(in srgb, var(--accent) 32%, var(--background));
+}
+
+.facts details {
+  border-block-start: 1px solid;
+}
+
+.facts details:last-child {
+  border-bottom: 1px solid;
+}
+
+.facts summary {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  padding-block: 1.2rem;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+}
+
+.facts summary::-webkit-details-marker {
+  display: none;
+}
+
+.facts summary::after {
+  content: "+";
+}
+
+.facts details[open] summary::after {
+  content: "−";
+}
+
+.facts p {
+  line-height: 1.65;
+  margin: 0 0 1.2rem;
+}
+
+.facts table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(.8rem, 1.3vw, 1rem);
+}
+
+.facts caption {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.facts :is(th, td) {
+  padding-block: .55rem;
+  border-bottom: 1px solid #0003;
+  text-align: right;
+}
+
+.facts th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
+
+.benefits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 2vw, 2rem);
+}
+
+.benefits button {
+  flex: 0 0 44px;
+  height: 44px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+}
+
+.benefits button:last-child img {
+  rotate: 180deg;
+}
+
+.benefitCard {
+  background: white;
+  border-radius: 1rem;
+  text-align: center;
+  width: min(100%, 24rem);
+  overflow: hidden;
+}
+
+.benefitCard h2 {
+  background: var(--accent);
+  font-size: clamp(1.1rem, 1.75vw, 1.7rem);
+  padding: 1rem .5rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.benefitCard p {
+  line-height: 1.5;
+  padding-inline: 1rem;
+  min-height: 6em;
+}
+
+.benefitCard svg {
+  color: var(--accent);
+  width: 72px;
+  height: 72px;
+  margin-bottom: 1.5rem;
+}
+
+.heading,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: clamp(2rem, 5vw, 5rem) 3vw;
+}
+
+.heading h2 {
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.65rem, 4vw, 5rem);
+  margin: 0;
+  line-height: 1.05;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: black;
+  gap: 1px;
+  border-block: 1px solid;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  text-align: center;
+  background: var(--background);
+}
+
+.card img {
+  object-fit: cover;
+}
+
+.card img:nth-of-type(2) {
+  opacity: 0;
+}
+
+.card span {
+  position: relative;
+  display: inline-block;
+  padding: 1rem .3rem;
+  text-transform: uppercase;
+  font-size: clamp(.8rem, 1.4vw, 1.4rem);
+}
+
+.card:is(:hover, :focus-visible) img:nth-of-type(2) {
+  opacity: 1;
+}
+
+.card:is(:hover, :focus-visible) span {
+  opacity: 0;
+}
+
+.footer {
+  justify-content: center;
+  background: var(--accent);
+  font-size: .9rem;
+}
+
+.footer a:first-child {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card img,
+  .card span {
+    transition: opacity 180ms ease;
+  }
+
+  .add,
+  .heading a,
+  .benefits button {
+    transition: translate 150ms ease;
+  }
+
+  .add:hover,
+  .heading a:hover,
+  .benefits button:hover {
+    translate: 0 -2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .information {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem 4vw;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .purchase select {
+    padding-inline: .7rem 1.8rem;
+    background-position: right .6rem center;
+    background-size: 12px;
+    font-size: .9rem;
+  }
+
+  .benefitCard p {
+    font-size: .9rem;
+  }
+
+  .heading h2 {
+    font-size: 7vw;
+  }
+}

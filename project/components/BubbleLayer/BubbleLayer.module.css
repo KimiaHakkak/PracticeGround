@@ -2,11 +2,16 @@
     z-index: 100;
     inset: 0;
     position: fixed;
+    overflow: hidden;
+    pointer-events: none;
 }
+
 .bubble {
-    width: 20vw;
-    height: 25vw;
+    width: 42vmax;
+    aspect-ratio: 1;
     background-color: rgb(255, 211, 114);
     border-radius: 50%;
     position: absolute;
+    transform: translate(-50%, -50%);
+    scale: 0;
 }
