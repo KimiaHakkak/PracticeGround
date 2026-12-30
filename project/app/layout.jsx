@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Rubik } from "next/font/google"
 import Header from '@/components/Header'
-
+import BubbleLayer from "@/components/BubbleLayer/BubbleLayer"
 const rubik = Rubik({
   subsets: ['latin'],
   variable: '--font-rubik'
@@ -18,6 +18,7 @@ export default function RootLayout({children}) {
       lang="en"
     >
       <body>
+        <BubbleLayer />
         <Header />
         {children}
       </body>
