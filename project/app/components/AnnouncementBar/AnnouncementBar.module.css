@@ -1,0 +1,31 @@
+.bar {
+  position: relative;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  padding: 6px 44px;
+}
+
+.bar p { margin: 0; line-height: 17px; }
+
+.bar button {
+  position: absolute;
+  inset: 0 var(--page-gutter) 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+
+@media (max-width: 900px) {
+  .bar {
+    font-size: 12px;
+    padding: 5px 40px 5px 12px;
+  }
+  .bar p { line-height: 12px; }
+}
